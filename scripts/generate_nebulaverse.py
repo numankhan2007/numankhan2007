@@ -315,7 +315,6 @@ def nebula_hero():
     save_gif(frames,OUT/'nebula-hero.gif',duration=170)
 
 nebula_hero()
-project_worlds()
 open_source_network()
 tech_constellation()
 closing_portal()
