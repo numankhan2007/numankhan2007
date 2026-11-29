@@ -1,134 +1,112 @@
 <div align="center">
-  <img src="./assets/nebulaverse/nebula-hero.gif" width="100%" alt="NebulaVerse animated cosmic introduction for Numan Khan, open-source builder and full-stack developer." />
-  <p><strong>ONE DEVELOPER · MULTIPLE WORLDS · BUILT IN THE OPEN</strong></p>
+  <img src="./assets/nebulaverse/nebula-hero.gif" width="100%" alt="NebulaVerse animated opening: Numan Khan, open-source builder, surrounded by a cosmic project universe." />
+  <p><strong>OPEN-SOURCE DEVELOPER · FULL-STACK BUILDER · AI & PRODUCT EXPLORER</strong></p>
   <p>
-    <a href="https://github.com/numankhan2007?tab=repositories"><img src="https://img.shields.io/badge/OPEN%20SOURCE-BUILD%20IN%20PUBLIC-211A55?style=for-the-badge&logo=github&logoColor=E7D8FF" alt="Open source" /></a>
-    <a href="https://github.com/numankhan2007?tab=overview"><img src="https://img.shields.io/badge/UPSTREAM-5%20MERGED%20PRs-202653?style=for-the-badge&logo=git&logoColor=75E8FF" alt="Five merged upstream pull requests" /></a>
-    <a href="https://numankhan2007.github.io/Portfolio/"><img src="https://img.shields.io/badge/PORTFOLIO-EXPLORE-39215F?style=for-the-badge&logo=vercel&logoColor=FF83D8" alt="Portfolio" /></a>
-  </p>
-  <p>
-    <a href="https://github.com/numankhan2007?tab=repositories">Repositories</a> ·
-    <a href="https://www.linkedin.com/in/numan-khan-84a1953ab/">LinkedIn</a> ·
-    <a href="mailto:m.numankhan2007@gmail.com">Email</a>
+    <a href="https://github.com/numankhan2007?tab=repositories">REPOSITORIES</a> ·
+    <a href="https://numankhan2007.github.io/Portfolio/">PORTFOLIO</a> ·
+    <a href="https://www.linkedin.com/in/numan-khan-84a1953ab/">LINKEDIN</a> ·
+    <a href="mailto:m.numankhan2007@gmail.com">EMAIL</a>
   </p>
 </div>
 
 ---
 
-## OPEN SOURCE IS MY DEFAULT MODE
-
-I’m **Numan Khan**, a developer from Villupuram, India. I enjoy building useful products, exploring how systems work, and contributing improvements back to the communities and projects I learn from.
-
-**Open source is not a badge I add after building something. It is part of how I build.**
-
-I value readable code, useful documentation, thoughtful reviews, honest project status, and the idea that good software gets better when more people can understand and improve it.
-
 <div align="center">
-  <img src="./assets/nebulaverse/opensource-network.gif" width="100%" alt="Animated network showing five verified upstream pull requests: three merged into ShareNova and two merged into VGLUG's Python Learning Blog." />
+  <img src="./assets/nebulaverse/open-source-mission.gif" width="100%" alt="Animated open-source mission panel showing build, contribute, document, and collaborate principles." />
 </div>
 
-### Five verified upstream pull requests
+## OPEN SOURCE FIRST
 
-These contributions were merged into repositories maintained outside my own account.
+I'm **Numan Khan**, a developer from Villupuram, India. I build useful products, explore how systems work, and contribute improvements back to the communities and projects I learn from.
 
-| Upstream project | Merged pull request | Contribution |
-|---|---|---|
-| [ShareNova](https://github.com/Vasanth2005kk/ShareNova) | [#2 · Full-stack migration](https://github.com/Vasanth2005kk/ShareNova/pull/2) | Migrated the application toward React + Vite + FastAPI |
-| [ShareNova](https://github.com/Vasanth2005kk/ShareNova) | [#7 · Room password fix](https://github.com/Vasanth2005kk/ShareNova/pull/7) | Resolved a room-password issue |
-| [ShareNova](https://github.com/Vasanth2005kk/ShareNova) | [#8 · Update and share controls](https://github.com/Vasanth2005kk/ShareNova/pull/8) | Fixed the update button and added a share button |
-| [VGLUG / Python Learning Blog](https://github.com/vglug/Python-Learning-Blog) | [#88 · Text-to-speech project](https://github.com/vglug/Python-Learning-Blog/pull/88) | Contributed a speech and audio synthesis learning project |
-| [VGLUG / Python Learning Blog](https://github.com/vglug/Python-Learning-Blog) | [#86 · Nested control flow](https://github.com/vglug/Python-Learning-Blog/pull/86) | Added a nested control-flow learning example |
+**Open source is part of how I build—not just a badge on my profile.**
 
-**What I enjoy contributing:** practical bug fixes, feature improvements, application migrations, documentation, and educational examples that help the next developer.
+<div align="center">
+  <img src="./assets/nebulaverse/opensource-network.gif" width="100%" alt="Animated upstream contribution network showing three merged ShareNova pull requests and two merged VGLUG pull requests." />
+</div>
 
-I also use pull requests in my own repositories to iterate on changes:
+### Five verified upstream merges
 
-- [Tessera #2](https://github.com/numankhan2007/Tessera/pull/2) — Daily Canvas live clock and launcher refinements.
-- [Portfolio #3](https://github.com/numankhan2007/Portfolio/pull/3) — interactive gallery heading renderer.
-- [UNIMART #5](https://github.com/numankhan2007/UNIMART/pull/5) — third iteration of the Bento UI design.
+These pull requests were merged into projects maintained outside my own account:
+
+- **ShareNova:** [#2 · React/Vite/FastAPI migration](https://github.com/Vasanth2005kk/ShareNova/pull/2) · [#7 · Room-password fix](https://github.com/Vasanth2005kk/ShareNova/pull/7) · [#8 · Update/share controls](https://github.com/Vasanth2005kk/ShareNova/pull/8)
+- **VGLUG / Python Learning Blog:** [#88 · Text-to-speech learning project](https://github.com/vglug/Python-Learning-Blog/pull/88) · [#86 · Nested control-flow example](https://github.com/vglug/Python-Learning-Blog/pull/86)
+
+I value useful bug fixes, feature work, migrations, documentation, code reviews, and learning from maintainers.
 
 ---
 
-## THE PROJECT WORLDS
-
-These four projects represent the work I most want to share: a social platform, a trusted campus marketplace, my personal web presence, and a native Android launcher.
+## FOUR WORLDS I'M BUILDING
 
 <div align="center">
-  <img src="./assets/nebulaverse/project-worlds.gif" width="100%" alt="Four animated project worlds representing Retro Chat, UniMart, Personal Portfolio, and Tessera." />
+  <table>
+    <tr>
+      <td width="50%" valign="top">
+        <a href="https://github.com/numankhan2007/RETRO-CHAT"><img src="./assets/nebulaverse/projects/retro-chat.gif" width="100%" alt="Animated Retro Chat scene showing real-time messages, inbox, stickers, and social features." /></a>
+        <h3><a href="https://github.com/numankhan2007/RETRO-CHAT">01 · RETRO CHAT</a></h3>
+        A real-time messaging and social-blogging platform with group conversations, WebSockets, OTP verification, stickers, and a chronological feed.
+        <br/><sub>React · Vite · FastAPI · PostgreSQL · Redis · WebSockets · Cloudflare R2</sub>
+        <br/><a href="https://github.com/numankhan2007/RETRO-CHAT">EXPLORE SOURCE ↗</a>
+      </td>
+      <td width="50%" valign="top">
+        <a href="https://github.com/numankhan2007/UNIMART"><img src="./assets/nebulaverse/projects/unimart.gif" width="100%" alt="Animated UniMart campus marketplace scene with verified students, product cards, campus shop, and order handoff." /></a>
+        <h3><a href="https://github.com/numankhan2007/UNIMART">02 · UNIMART</a></h3>
+        A university marketplace with registry-verified students, product listings, OTP-assisted order handoffs, messaging, notifications, and admin audit trails.
+        <br/><sub>React · Vite · FastAPI · PostgreSQL · Redis · Cloudinary</sub>
+        <br/><a href="https://github.com/numankhan2007/UNIMART">EXPLORE SOURCE ↗</a>
+      </td>
+    </tr>
+    <tr>
+      <td width="50%" valign="top">
+        <a href="https://github.com/numankhan2007/Portfolio"><img src="./assets/nebulaverse/projects/portfolio.gif" width="100%" alt="Animated Portfolio digital studio scene showing a browser preview, code editor, gallery, and design workspace." /></a>
+        <h3><a href="https://github.com/numankhan2007/Portfolio">03 · PORTFOLIO</a></h3>
+        My personal web space for selected work, skills, education, open-source contributions, certificates, and motion-led interface experiments.
+        <br/><sub>Next.js 14 · React 18 · TypeScript · Tailwind CSS · Framer Motion</sub>
+        <br/><a href="https://numankhan2007.github.io/Portfolio/">VISIT PORTFOLIO ↗</a>
+      </td>
+      <td width="50%" valign="top">
+        <a href="https://github.com/numankhan2007/Tessera"><img src="./assets/nebulaverse/projects/tessera.gif" width="100%" alt="Animated Tessera native Android launcher scene with a phone, clock, app grid, widgets, and wallpaper-first home screen." /></a>
+        <h3><a href="https://github.com/numankhan2007/Tessera">04 · TESSERA</a></h3>
+        A native Android HOME launcher with wallpaper-first workspace, app discovery, folders, shortcuts, dock management, native widgets, and backup/restore.
+        <br/><sub>Android · Java · LauncherApps · AppWidgetHost · SQLite</sub>
+        <br/><sub>Installable development build; physical-device and OEM-specific QA remains ongoing.</sub>
+        <br/><a href="https://github.com/numankhan2007/Tessera">EXPLORE SOURCE ↗</a>
+      </td>
+    </tr>
+  </table>
 </div>
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>01 · <a href="https://github.com/numankhan2007/RETRO-CHAT">RETRO CHAT</a></h3>
-      <p><strong>Real-time communication · Social blogging</strong></p>
-      <p>A chronological messaging and social platform with one-to-one and group conversations, WebSocket messaging, OTP verification, read receipts, media storage, and a slower, more intentional feed.</p>
-      <p><sub>React · Vite · FastAPI · Supabase PostgreSQL · WebSockets · Redis · Cloudflare R2</sub></p>
-      <p><a href="https://github.com/numankhan2007/RETRO-CHAT">EXPLORE THE SOURCE ↗</a></p>
-    </td>
-    <td width="50%" valign="top">
-      <h3>02 · <a href="https://github.com/numankhan2007/UNIMART">UNIMART</a></h3>
-      <p><strong>Verified university marketplace</strong></p>
-      <p>A campus-only marketplace with registry-verified students, email OTP onboarding, product listings, order handoffs with OTP verification, buyer–seller chat, notifications, and admin audit trails.</p>
-      <p><sub>React · Vite · FastAPI · Supabase PostgreSQL · Redis · Cloudinary</sub></p>
-      <p><a href="https://github.com/numankhan2007/UNIMART">EXPLORE THE SOURCE ↗</a></p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>03 · <a href="https://github.com/numankhan2007/Portfolio">PERSONAL PORTFOLIO</a></h3>
-      <p><strong>Personal web presence</strong></p>
-      <p>My portfolio for selected work, skills, education, open-source contributions, certificates, and experiments with motion-led interfaces.</p>
-      <p><sub>Next.js 14 · React 18 · TypeScript · Tailwind CSS · Framer Motion</sub></p>
-      <p><a href="https://numankhan2007.github.io/Portfolio/">VISIT THE PORTFOLIO ↗</a></p>
-    </td>
-    <td width="50%" valign="top">
-      <h3>04 · <a href="https://github.com/numankhan2007/Tessera">TESSERA</a></h3>
-      <p><strong>Native Android launcher</strong></p>
-      <p>A wallpaper-first Android HOME application with app discovery, workspace pages, folders, shortcuts, dock management, native widgets, and backup/restore.</p>
-      <p><sub>Android · Java · LauncherApps · AppWidgetHost · SQLite</sub></p>
-      <p><sub>Installable development build; physical-device, OEM-specific, and release QA remain important.</sub></p>
-      <p><a href="https://github.com/numankhan2007/Tessera">EXPLORE THE SOURCE ↗</a></p>
-    </td>
-  </tr>
-</table>
+---
 
 ## MORE FROM THE WORKSHOP
 
-| Project | What it explores | Current framing |
-|---|---|---|
-| [CareerOS](https://github.com/numankhan2007/CareerOS) | Opportunity discovery, application tracking, recommendations, and analytics | Career-management platform |
-| [OCR-Info](https://github.com/numankhan2007/OCR-Info) | Tamil OCR datasets, recognition pipelines, and model comparisons | OCR research hub |
-| [CivicPulse AI](https://github.com/numankhan2007/CIVICPULSE---AI) | Civic issue reporting and triage | Hackathon prototype using illustrative data and rule-based demo logic |
-| [SevAI](https://github.com/numankhan2007/SevAI) | Multilingual, voice-first welfare-scheme assistant architecture | Early-stage project foundation |
-| [AUTO-BOT](https://github.com/numankhan2007/AUTO-BOT) | Python automation and Meta integrations | Automation project |
+- [CareerOS](https://github.com/numankhan2007/CareerOS) — career opportunity discovery, application tracking, recommendations, and analytics.
+- [OCR-Info](https://github.com/numankhan2007/OCR-Info) — Tamil OCR research, dataset exploration, and recognition-pipeline comparisons.
+- [CivicPulse AI](https://github.com/numankhan2007/CIVICPULSE---AI) — civic issue-reporting hackathon prototype; current demo uses illustrative data and rule-based triage.
+- [SevAI](https://github.com/numankhan2007/SevAI) — early-stage architecture for a multilingual, voice-first welfare-scheme assistant.
+- [AUTO-BOT](https://github.com/numankhan2007/AUTO-BOT) — Python automation and Meta integration experiments.
 
-I keep selected upstream forks and research copies to learn from established projects. They are not presented as software I created from scratch:
-
-- [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) → [my fork](https://github.com/numankhan2007/PaddleOCR), for document-AI and OCR exploration.
-- [ocr_tamil](https://github.com/gnana70/tamil_ocr) → [my fork](https://github.com/numankhan2007/tamil_ocr), for studying an existing Tamil OCR toolkit.
-- [Python-Learning-Blog](https://github.com/vglug/Python-Learning-Blog) → [my fork](https://github.com/numankhan2007/Python-Learning-Blog), connected with VGLUG learning work.
+I also maintain research forks of [PaddleOCR](https://github.com/numankhan2007/PaddleOCR) and [ocr_tamil](https://github.com/numankhan2007/tamil_ocr), with credit to their upstream maintainers.
 
 ---
-
-## THE TECHNOLOGY UNIVERSE
-
-I work across frontend and backend development, data systems, cloud infrastructure, and native Android experimentation.
 
 <div align="center">
-  <img src="./assets/nebulaverse/technology-constellation.gif" width="100%" alt="Animated technology constellation showing programming languages, frontend, backend, databases, cloud, and Android tools." />
+  <img src="./assets/nebulaverse/technology-constellation.gif" width="100%" alt="Animated technology constellation grouping languages, frontend, backend, data, cloud, and Android tools." />
 </div>
 
-| Area | Technologies |
-|---|---|
-| Languages | JavaScript · TypeScript · Python · Java |
-| Frontend | React · Next.js · Vite · Tailwind CSS |
-| Backend | FastAPI · REST APIs · WebSockets |
-| Data | PostgreSQL · Supabase · Redis · SQLite |
-| Cloud & storage | Cloudflare · R2 · Render · Cloudinary |
-| Native & workflow | Android · Git · GitHub Actions |
+## THE TOOLKIT
 
----
+**Languages:** JavaScript · TypeScript · Python · Java
+
+**Frontend:** React · Next.js · Vite · Tailwind CSS
+
+**Backend & data:** FastAPI · REST APIs · WebSockets · PostgreSQL · Supabase · Redis · SQLite
+
+**Cloud & native:** Cloudflare · R2 · Render · Cloudinary · Android
+
+<div align="center">
+  <img src="./assets/nebulaverse/current-focus.gif" width="100%" alt="Animated current-focus radar for Tamil OCR, Android launcher engineering, AI systems, and open-source collaboration." />
+</div>
 
 ## GITHUB ACTIVITY
 
@@ -137,32 +115,12 @@ I work across frontend and backend development, data systems, cloud infrastructu
   <img width="49%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=numankhan2007&layout=compact&langs_count=6&hide_border=true&bg_color=080B1D&title_color=C6A6FF&text_color=D8E2FF" alt="Most-used programming languages" />
 </div>
 
-<div align="center">
-  <img width="80%" src="https://streak-stats.demolab.com/?user=numankhan2007&hide_border=true&background=080B1D&stroke=3B3476&ring=9B77FF&fire=FF75D1&currStreakLabel=CFB8FF&sideLabels=8FEAFF&currStreakNum=F1F4FF&sideNums=F1F4FF&dates=8D92BC" alt="GitHub contribution streak" />
-</div>
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/numankhan2007/numankhan2007/output/github-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/numankhan2007/numankhan2007/output/github-snake.svg" />
-    <img src="https://raw.githubusercontent.com/numankhan2007/numankhan2007/output/github-snake.svg" width="100%" alt="Contribution calendar visualization in the NebulaVerse palette." />
-  </picture>
-</div>
-
 ---
 
-## TRANSMISSION COMPLETE
-
 <div align="center">
-  <img src="./assets/nebulaverse/closing-portal.gif" width="100%" alt="Animated cosmic portal with the message build, learn, share, contribute." />
+  <img src="./assets/nebulaverse/closing-portal.gif" width="100%" alt="Animated cosmic portal closing scene with build, learn, share, contribute message." />
   <p><strong>Build in the open. Learn from others. Leave the codebase better than you found it.</strong></p>
-  <p>
-    <a href="https://github.com/numankhan2007?tab=repositories">EXPLORE MY REPOSITORIES</a>
-    ·
-    <a href="https://www.linkedin.com/in/numan-khan-84a1953ab/">LINKEDIN</a>
-    ·
-    <a href="https://numankhan2007.github.io/Portfolio/">PORTFOLIO</a>
-    ·
-    <a href="mailto:m.numankhan2007@gmail.com">EMAIL</a>
-  </p>
+  <a href="https://github.com/numankhan2007?tab=repositories">EXPLORE REPOSITORIES</a> ·
+  <a href="https://www.linkedin.com/in/numan-khan-84a1953ab/">LINKEDIN</a> ·
+  <a href="mailto:m.numankhan2007@gmail.com">SAY HELLO</a>
 </div>
