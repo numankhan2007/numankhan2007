@@ -14,6 +14,8 @@
 
 ## THE OPEN-SOURCE PHILOSOPHY
 
+<div align="center"><img src="./assets/editorial-quill-loop.gif" width="180" alt="A subtly shimmering antique quill and open book engraving in the profile's gold-and-oxblood editorial style." /></div>
+
 I’m **Numan Khan** — a developer and BCA student from Villupuram, India. I enjoy building useful software, exploring how things work under the hood, and turning ideas into projects that people can inspect, learn from, and improve.
 
 **Open source is more than a section on my profile. It is how I prefer to learn and build.**
