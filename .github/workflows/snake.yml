@@ -14,19 +14,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Generate terminal-themed contribution map
+      - name: Generate NebulaVerse contribution map
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-snake.svg?palette=github-light&color_snake=16A34A&color_dots=#E5E7EB,#BBF7D0,#86EFAC,#4ADE80,#16A34A
-            dist/github-snake-dark.svg?palette=github-dark&color_snake=70F0A2&color_dots=#101A14,#1D3928,#2E6041,#48B873,#70F0A2
+            dist/github-snake.svg?palette=github-light&color_snake=7657D6&color_dots=#EEEAFB,#CFC4F4,#AA95EA,#8060DA,#4F36B8
+            dist/github-snake-dark.svg?palette=github-dark&color_snake=F179D8&color_dots=#15122A,#30245A,#5B3C94,#9C59D4,#F179D8
 
       - name: Publish contribution map
         uses: crazy-max/ghaction-github-pages@v3.1.0
         with:
           target_branch: output
           build_dir: dist
-          commit_message: "Refresh phosphor contribution map [skip ci]"
+          commit_message: "Refresh NebulaVerse contribution map [skip ci]"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
