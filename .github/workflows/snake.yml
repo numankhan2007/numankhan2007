@@ -1,4 +1,4 @@
-name: Generate Snake Animation
+name: Generate Contribution Snake
 
 on:
   schedule:
@@ -14,19 +14,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Generate snake SVGs
+      - name: Generate contribution map
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-snake.svg?palette=github-light&color_snake=F97316&color_dots=#ebedf0,#fde68a,#fbbf24,#f59e0b,#F97316
-            dist/github-snake-dark.svg?palette=github-dark&color_snake=EF4444&color_dots=#2d3343,#4b5563,#F97316,#EAB308,#EF4444
+            dist/github-snake.svg?palette=github-light&color_snake=6E2937&color_dots=#F1EAE0,#E5D4C0,#C49B79,#8C5960,#6E2937
+            dist/github-snake-dark.svg?palette=github-dark&color_snake=E8D6C3&color_dots=#211A1B,#493334,#77504E,#B18468,#E8D6C3
 
-      - name: Push to output branch
+      - name: Publish contribution map
         uses: crazy-max/ghaction-github-pages@v3.1.0
         with:
           target_branch: output
           build_dir: dist
-          commit_message: "Update snake animation [skip ci]"
+          commit_message: "Refresh engraved contribution map [skip ci]"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
