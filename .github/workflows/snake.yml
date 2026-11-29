@@ -14,19 +14,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Generate contribution map
+      - name: Generate terminal-themed contribution map
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-snake.svg?palette=github-light&color_snake=6E2937&color_dots=#F1EAE0,#E5D4C0,#C49B79,#8C5960,#6E2937
-            dist/github-snake-dark.svg?palette=github-dark&color_snake=E8D6C3&color_dots=#211A1B,#493334,#77504E,#B18468,#E8D6C3
+            dist/github-snake.svg?palette=github-light&color_snake=16A34A&color_dots=#E5E7EB,#BBF7D0,#86EFAC,#4ADE80,#16A34A
+            dist/github-snake-dark.svg?palette=github-dark&color_snake=70F0A2&color_dots=#101A14,#1D3928,#2E6041,#48B873,#70F0A2
 
       - name: Publish contribution map
         uses: crazy-max/ghaction-github-pages@v3.1.0
         with:
           target_branch: output
           build_dir: dist
-          commit_message: "Refresh engraved contribution map [skip ci]"
+          commit_message: "Refresh phosphor contribution map [skip ci]"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

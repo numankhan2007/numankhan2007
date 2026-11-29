@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="150" viewBox="0 0 1200 150" role="img" aria-labelledby="t d">
+<title id="t">Open-source contribution loop</title><desc id="d">Animated terminal-style workflow showing discover, clone, understand, improve, test, document, and contribute.</desc>
+<style>
+  text{font-family:'JetBrains Mono',Consolas,monospace}
+  .label{font-size:12px;letter-spacing:1.2px;fill:#70F0A2}
+  .node{fill:#0B1811;stroke:#315B43;stroke-width:1.3}
+  .ntext{font-size:13px;fill:#DCEBE0}
+  .track{stroke:#315B43;stroke-width:2;stroke-dasharray:5 7}
+  .beam{stroke:#70F0A2;stroke-width:2.4;stroke-dasharray:48 780;animation:travel 5.4s linear infinite;filter:drop-shadow(0 0 5px #70F0A2)}
+  .p{animation:pulse 1.8s ease-in-out infinite}
+  .p2{animation:pulse 1.8s ease-in-out .3s infinite}
+  .p3{animation:pulse 1.8s ease-in-out .6s infinite}
+  .p4{animation:pulse 1.8s ease-in-out .9s infinite}
+  .p5{animation:pulse 1.8s ease-in-out 1.2s infinite}
+  .p6{animation:pulse 1.8s ease-in-out 1.5s infinite}
+  .p7{animation:pulse 1.8s ease-in-out 1.8s infinite}
+  @keyframes travel{from{stroke-dashoffset:820}to{stroke-dashoffset:0}}
+  @keyframes pulse{50%{opacity:.35;transform:scale(.86)}}
+  @media(prefers-reduced-motion:reduce){.beam,.p,.p2,.p3,.p4,.p5,.p6,.p7{animation:none!important}}
+</style>
+<rect x="1" y="1" width="1198" height="148" rx="12" fill="#080D0B" stroke="#315B43"/>
+<text x="25" y="28" class="label">OPEN-SOURCE LOOP  /  CONTRIBUTION PIPELINE</text>
+<path d="M75 77H1126" class="track"/><path d="M75 77H1126" class="beam"/>
+<g>
+  <g transform="translate(75 77)" class="p"><circle r="17" fill="#12281A" stroke="#70F0A2"/><text y="5" text-anchor="middle" font-size="16" fill="#70F0A2">01</text></g>
+  <g transform="translate(250 77)" class="p2"><circle r="17" fill="#12281A" stroke="#62D9E8"/><text y="5" text-anchor="middle" font-size="16" fill="#62D9E8">02</text></g>
+  <g transform="translate(425 77)" class="p3"><circle r="17" fill="#12281A" stroke="#F5C66A"/><text y="5" text-anchor="middle" font-size="16" fill="#F5C66A">03</text></g>
+  <g transform="translate(600 77)" class="p4"><circle r="17" fill="#12281A" stroke="#70F0A2"/><text y="5" text-anchor="middle" font-size="16" fill="#70F0A2">04</text></g>
+  <g transform="translate(775 77)" class="p5"><circle r="17" fill="#12281A" stroke="#62D9E8"/><text y="5" text-anchor="middle" font-size="16" fill="#62D9E8">05</text></g>
+  <g transform="translate(950 77)" class="p6"><circle r="17" fill="#12281A" stroke="#F5C66A"/><text y="5" text-anchor="middle" font-size="16" fill="#F5C66A">06</text></g>
+  <g transform="translate(1125 77)" class="p7"><circle r="17" fill="#12281A" stroke="#70F0A2"/><text y="5" text-anchor="middle" font-size="16" fill="#70F0A2">07</text></g>
+</g>
+<g class="ntext" text-anchor="middle">
+  <text x="75" y="119">DISCOVER</text><text x="250" y="119">CLONE</text><text x="425" y="119">UNDERSTAND</text><text x="600" y="119">IMPROVE</text><text x="775" y="119">TEST</text><text x="950" y="119">DOCUMENT</text><text x="1125" y="119">CONTRIBUTE</text>
+</g>
+</svg>
