@@ -324,3 +324,283 @@ print('Generated assets:')
 for p in sorted(OUT.glob('*.gif')):
     im=Image.open(p)
     print(p.name, im.size, im.n_frames, os.path.getsize(p))
+
+
+# ---------------------------------------------------------------------------
+# NEBULAVERSE V2: individually animated, information-rich scene panels.
+# These scenes are deliberately different from one another. They use native
+# Pillow drawing so the GitHub Action can rebuild them without external hosts.
+# ---------------------------------------------------------------------------
+
+PROJECT_OUT = OUT / "projects"
+PROJECT_OUT.mkdir(parents=True, exist_ok=True)
+
+def panel_text(draw, x, y, text, size=14, color=(230,238,255), bold=False):
+    draw.text((x,y), text, font=F(size, "monob" if bold else "mono"), fill=color)
+
+def draw_glow_dot(im, x, y, color, radius=7):
+    im=glow(im,(x-radius,y-radius,x+radius,y+radius),color,blur=radius*2,alpha=130)
+    d=ImageDraw.Draw(im,"RGBA")
+    d.ellipse((x-radius//2,y-radius//2,x+radius//2,y+radius//2),fill=(255,255,255,245),outline=(*color,255),width=2)
+    return im
+
+def project_scene(filename, name, subtitle, accent, secondary, stack, features, kind):
+    w,h=900,350
+    frames=[]
+    for fi in range(12):
+        t=2*math.pi*fi/12
+        im=base_bg(w,h,310+fi)
+        im=glow(im,(300,25,870,325),accent,blur=65,alpha=42)
+        im=glow(im,(20,30,340,330),secondary,blur=65,alpha=30)
+        d=ImageDraw.Draw(im,"RGBA")
+
+        # Outer frame and identity rail.
+        round_panel(d,(15,14,w-15,h-14),outline=(*accent,190),fill=(5,8,28,210),radius=18,width=2)
+        panel_text(d,34,27,"NEBULAVERSE  /  PROJECT FILE",11,(161,177,237),True)
+        panel_text(d,866,27,"ANIMATED BUILD",10,(*secondary,255),True)
+        d.line((32,52,868,52),fill=(*accent,135),width=1)
+
+        # Left-side project identity and compact engineering details.
+        round_panel(d,(32,70,263,306),outline=(*secondary,190),fill=(9,12,38,235),radius=14,width=2)
+        panel_text(d,50,88,name,21,(246,247,255),True)
+        panel_text(d,50,119,subtitle,10,(*secondary,255),True)
+        d.line((50,142,244,142),fill=(*accent,125),width=1)
+        panel_text(d,50,155,"CORE SYSTEMS",10,(158,177,226),True)
+        for k, feat in enumerate(features[:4]):
+            yy=180+k*26
+            d.ellipse((51,yy+2,62,yy+13),fill=(*accent,120),outline=(*accent,255),width=1)
+            panel_text(d,72,yy,feat,10,(224,233,255),False)
+        panel_text(d,50,282,stack,9,(190,199,233),False)
+
+        # Main animated project viewport.
+        round_panel(d,(282,70,868,306),outline=(*accent,195),fill=(7,11,34,242),radius=16,width=2)
+        d.line((300,85,850,85),fill=(*secondary,105),width=1)
+        for j,col in enumerate([(255,103,139),(255,204,94),(98,244,173)]):
+            d.ellipse((301+j*17,75,309+j*17,83),fill=(*col,255))
+        # Orbiting guide rings; the highlight node makes the scene visibly move.
+        cx,cy=584,190
+        for rr,yy,col,off in [(210,72,accent,0),(170,52,secondary,1.7)]:
+            pts=[]
+            for q in range(181):
+                a=2*math.pi*q/180+t*.30+off
+                pts.append((cx+math.cos(a)*rr,cy+math.sin(a)*yy))
+            d.line(pts,fill=(*col,85),width=2)
+            ang=t*1.8+off
+            im=draw_glow_dot(im,int(cx+math.cos(ang)*rr),int(cy+math.sin(ang)*yy),col,6)
+            d=ImageDraw.Draw(im,"RGBA")
+
+        if kind=="chat":
+            # Retro Chat: inbox rail, chat bubbles, sticker shelf and typing state.
+            round_panel(d,(305,100,448,278),outline=(*secondary,190),fill=(11,17,48,245),radius=9,width=1)
+            panel_text(d,320,111,"INBOX",10,(*secondary,255),True)
+            for k,(nm,cc) in enumerate([("Nova",accent),("Pixel",secondary),("The Crew",(255,191,99)),("Friends",(143,123,255))]):
+                yy=143+k*31
+                d.ellipse((319,yy,337,yy+18),fill=(*cc,190),outline=(240,242,255,150),width=1)
+                panel_text(d,345,yy+3,nm,9,(225,233,255),False)
+            round_panel(d,(461,100,844,278),outline=(*accent,190),fill=(9,15,43,245),radius=9,width=1)
+            panel_text(d,480,111,"RETRO CHAT  /  LIVE ROOM",10,(224,233,255),True)
+            d.line((476,132,828,132),fill=(*secondary,90),width=1)
+            # Messages appear in a timed sequence.
+            for k in range(3):
+                yy=148+k*39
+                x=482 if k%2==0 else 624
+                col=secondary if k%2==0 else accent
+                ww=152 if k<2 else 188
+                d.rounded_rectangle((x,yy,x+ww,yy+26),radius=8,fill=(*col,48),outline=(*col,185),width=1)
+                panel_text(d,x+10,yy+7,["Hey, welcome back!","Let's build together.","Sticker sent  ✦"][k],8,(237,240,255),False)
+            # Typing pulse and sticker shelf.
+            for k in range(3):
+                x=488+k*17
+                rr=4+int(2*(.5+.5*math.sin(t*2+k)))
+                d.ellipse((x,270-rr,x+rr*2,270+rr),fill=(*secondary,210))
+            for k in range(6):
+                x=684+(k%3)*43; y=145+(k//3)*43
+                d.rounded_rectangle((x,y,x+32,y+31),radius=7,fill=(24,28,73,240),outline=(*accent,125),width=1)
+                d.ellipse((x+9,y+7,x+23,y+21),fill=(*secondary,160))
+                d.arc((x+8,y+11,x+24,y+26),0,180,fill=(255,255,255,230),width=2)
+
+        elif kind=="market":
+            # UniMart: campus buildings, verified-student marker, product cards.
+            # Campus tower and market frontage.
+            im=glow(im,(420,112,742,275),accent,blur=28,alpha=65); d=ImageDraw.Draw(im,"RGBA")
+            d.polygon([(414,210),(550,121),(723,210)],fill=(18,33,76,255),outline=(*secondary,220))
+            d.rectangle((434,209,707,262),fill=(12,24,55,255),outline=(*accent,220),width=2)
+            d.polygon([(530,121),(550,104),(570,121)],fill=(*secondary,170),outline=(230,240,255,230))
+            for xx in range(455,690,34):
+                d.rectangle((xx,222,xx+15,243),fill=(38,85,125,230),outline=(*accent,150),width=1)
+            d.rectangle((520,238,600,261),fill=(7,17,37,255),outline=(*secondary,240),width=2)
+            panel_text(d,527,243,"CAMPUS SHOP",8,(237,242,255),True)
+            # Verified student seal.
+            d.ellipse((735,100,817,182),fill=(11,24,55,255),outline=(*secondary,255),width=3)
+            d.ellipse((746,111,806,171),outline=(*accent,200),width=2)
+            panel_text(d,776,126,"✓",31,(113,255,185),True)
+            panel_text(d,776,159,"VERIFIED",8,(207,241,255),True)
+            # Product cards.
+            for k,(title,col) in enumerate([("TECH",accent),("BOOKS",secondary),("STYLE",(255,183,94))]):
+                x=454+k*119; y=274-int(5*math.sin(t*2+k))
+                d.rounded_rectangle((x,y-67,x+103,y-7),radius=8,fill=(10,17,47,250),outline=(*col,220),width=2)
+                d.rounded_rectangle((x+8,y-58,x+95,y-27),radius=5,fill=(*col,35),outline=(*col,125),width=1)
+                d.ellipse((x+37,y-52,x+66,y-24),fill=(*col,180))
+                panel_text(d,x+13,y-20,title,8,(235,240,255),True)
+            # Moving order trail.
+            x=475+int((.5+.5*math.sin(t))*290)
+            d.line((460,289,x,289),fill=(*secondary,200),width=3)
+            d.ellipse((x-6,283,x+6,295),fill=(255,255,255,245),outline=(*accent,255),width=2)
+            panel_text(d,476,292,"OTP ORDER HANDOFF",8,(185,231,255),True)
+
+        elif kind=="portfolio":
+            # Portfolio: creative studio, browser preview, code editor, motion cards.
+            round_panel(d,(307,104,516,278),outline=(*secondary,210),fill=(6,13,39,255),radius=8,width=1)
+            panel_text(d,324,115,"CODE / EDITOR",9,(*secondary,255),True)
+            for k,col in enumerate([accent,secondary,(255,184,110),(145,133,255)]):
+                yy=145+k*27
+                d.rounded_rectangle((325,yy,496,yy+8),radius=4,fill=(28,35,77,255))
+                d.rounded_rectangle((325,yy,325+75+(k%2)*48,yy+8),radius=4,fill=(*col,210))
+            round_panel(d,(535,104,844,278),outline=(*accent,210),fill=(8,13,39,255),radius=8,width=1)
+            panel_text(d,552,115,"LIVE PORTFOLIO PREVIEW",9,(229,237,255),True)
+            # Hero composition and gallery thumbnails.
+            d.rounded_rectangle((553,139,826,228),radius=8,fill=(14,19,56,255),outline=(*secondary,140),width=1)
+            d.ellipse((578,154,643,219),fill=(*accent,125),outline=(*accent,255),width=2)
+            d.polygon([(657,215),(710,158),(768,215)],fill=(*secondary,120),outline=(*secondary,255))
+            d.polygon([(724,215),(776,177),(813,215)],fill=(255,169,112,130),outline=(255,190,130,240))
+            for k in range(4):
+                x=556+k*67
+                d.rounded_rectangle((x,239,x+58,266),radius=5,fill=(18,26,66,255),outline=(*[accent,secondary,(255,184,110),(145,133,255)][k],180),width=1)
+            # Moving cursor/selection box.
+            px=560+int((.5+.5*math.sin(t))*240)
+            d.ellipse((px,230,px+7,237),fill=(255,255,255,255),outline=(*accent,255),width=1)
+
+        elif kind=="launcher":
+            # Tessera: native Android home screen in a luminous device frame.
+            im=glow(im,(500,78,765,300),accent,blur=35,alpha=65); d=ImageDraw.Draw(im,"RGBA")
+            d.rounded_rectangle((532,86,728,291),radius=22,fill=(2,5,19,255),outline=(*accent,240),width=3)
+            d.rounded_rectangle((542,99,718,278),radius=16,fill=(9,20,51,255),outline=(*secondary,140),width=1)
+            # Wallpaper planet and orbit.
+            d.ellipse((585,122,678,211),fill=(23,40,99,255),outline=(*secondary,230),width=2)
+            d.arc((570,143,696,189),0,360,fill=(*accent,210),width=2)
+            # Clock ticks change with each frame.
+            label_time=f"12:{(fi*5)%60:02d}"
+            panel_text(d,630,111,label_time,14,(245,243,255),True)
+            panel_text(d,630,215,"MON  /  HOME",7,(177,197,237),True)
+            appcols=[accent,secondary,(255,186,99),(129,141,255),(102,244,193),(255,111,183)]
+            for k,col in enumerate(appcols):
+                x=563+(k%3)*53; y=235+(k//3)*30
+                d.rounded_rectangle((x,y,x+32,y+25),radius=8,fill=(13,21,55,255),outline=(*col,230),width=2)
+                d.ellipse((x+10,y+6,x+22,y+18),fill=(*col,210))
+            # Widget floating beside device.
+            round_panel(d,(747,111,840,174),outline=(*secondary,200),fill=(9,15,41,245),radius=9,width=1)
+            panel_text(d,760,126,"WIDGETS",9,(234,240,255),True)
+            panel_text(d,760,147,"Clock · Weather",8,(*secondary,255),False)
+            panel_text(d,760,159,"Workspace",8,(*accent,255),False)
+            # App drawer hint and notification pulse.
+            d.rounded_rectangle((586,282,674,286),radius=2,fill=(*secondary,170))
+            if fi%3==0:
+                d.ellipse((699,94,710,105),fill=(255,110,128,255))
+
+        # Animated scan beam and edge glints.
+        sweep=int(302+((fi/11)*520))
+        d=ImageDraw.Draw(im,"RGBA")
+        d.line((sweep,92,sweep,286),fill=(*secondary,38),width=3)
+        for k in range(4):
+            xx=303+k*176
+            phase=(t+k*1.4)
+            yy=93+int((.5+.5*math.sin(phase))*185)
+            d.ellipse((xx-2,yy-2,xx+2,yy+2),fill=(*accent,190))
+        # Footer strip.
+        d.line((32,321,868,321),fill=(*accent,105),width=1)
+        panel_text(d,35,330,"SOURCE OPEN  /  BUILD IN PUBLIC  /  KEEP IMPROVING",9,(158,179,226),True)
+        frames.append(im)
+    save_gif(frames,PROJECT_OUT/filename,duration=160)
+
+project_scene("retro-chat.gif","RETRO CHAT","REAL-TIME SOCIAL",(255,72,197),(58,220,255),
+              "React  ·  FastAPI  ·  WebSockets",
+              ["Live messaging","Group conversations","Blog + stickers","Privacy + OTP"],"chat")
+project_scene("unimart.gif","UNIMART","CAMPUS MARKETPLACE",(42,221,255),(112,255,190),
+              "React  ·  FastAPI  ·  PostgreSQL",
+              ["Verified students","Campus listings","Order + OTP handoff","Admin audit trail"],"market")
+project_scene("portfolio.gif","PORTFOLIO","PERSONAL WEB STUDIO",(175,102,255),(255,105,205),
+              "Next.js  ·  TypeScript  ·  Tailwind",
+              ["Selected projects","Creative UI","Motion experiments","Developer story"],"portfolio")
+project_scene("tessera.gif","TESSERA","NATIVE ANDROID LAUNCHER",(255,183,74),(255,111,160),
+              "Android  ·  Java  ·  Launcher APIs",
+              ["Wallpaper-first home","App library + folders","Native widgets","Workspace backup"],"launcher")
+
+def about_mission_scene():
+    w,h=1100,250; frames=[]
+    for fi in range(12):
+        t=2*math.pi*fi/12
+        im=base_bg(w,h,510+fi)
+        im=glow(im,(370,45,730,220),(115,75,255),blur=45,alpha=65)
+        d=ImageDraw.Draw(im,"RGBA")
+        round_panel(d,(14,12,w-14,h-12),outline=(124,102,255,190),fill=(6,8,29,220),radius=17,width=2)
+        panel_text(d,34,28,"OPEN SOURCE  /  THE WAY I BUILD",14,(195,184,255),True)
+        # Central core with orbiting collaboration nodes.
+        cx,cy=550,130
+        d.ellipse((cx-58,cy-58,cx+58,cy+58),fill=(13,19,53,235),outline=(135,108,255,245),width=3)
+        d.ellipse((cx-43,cy-43,cx+43,cy+43),outline=(69,220,255,195),width=2)
+        panel_text(d,cx,cy-8,"{ }",23,(242,246,255),True)
+        panel_text(d,cx,cy+23,"OPEN",9,(122,239,255),True)
+        for k,col in enumerate([(255,90,207),(73,221,255),(136,255,183),(255,190,93)]):
+            a=t+k*math.pi/2
+            x=cx+190*math.cos(a); y=cy+60*math.sin(a)
+            d.line((cx,cy,x,y),fill=(*col,70),width=1)
+            im=draw_glow_dot(im,int(x),int(y),col,6)
+            d=ImageDraw.Draw(im,"RGBA")
+        # Four principle panels.
+        labels=[("BUILD", "Create useful software",(255,90,207)),
+                ("CONTRIBUTE","Improve upstream projects",(73,221,255)),
+                ("DOCUMENT","Share what I learn",(136,255,183)),
+                ("COLLABORATE","Make room for others",(255,190,93))]
+        for i,(a,b,col) in enumerate(labels):
+            x=28+i*266
+            round_panel(d,(x,190,x+246,227),outline=(*col,165),fill=(9,14,38,235),radius=9,width=1)
+            panel_text(d,x+13,198,a,10,(*col,255),True)
+            panel_text(d,x+13,213,b,8,(210,222,245),False)
+        frames.append(im)
+    save_gif(frames,OUT/"open-source-mission.gif",duration=170)
+
+def focus_radar_scene():
+    w,h=1100,230;frames=[]
+    items=[("TAMIL OCR","Datasets + recognition",(255,183,74)),
+           ("ANDROID","Native launcher systems",(85,220,255)),
+           ("AI SYSTEMS","Local models + agents",(178,112,255)),
+           ("OPEN SOURCE","Upstream collaboration",(106,245,182))]
+    for fi in range(12):
+        t=2*math.pi*fi/12
+        im=base_bg(w,h,630+fi)
+        d=ImageDraw.Draw(im,"RGBA")
+        round_panel(d,(14,12,w-14,h-12),outline=(109,104,240,180),fill=(6,9,30,220),radius=16,width=2)
+        panel_text(d,32,28,"CURRENT FOCUS  /  WHAT I'M EXPLORING",14,(209,195,255),True)
+        # Radar at centre.
+        cx,cy=550,133
+        for r in [25,48,72]:
+            d.ellipse((cx-r,cy-r,cx+r,cy+r),outline=(86,173,255,100),width=1)
+        d.line((cx-85,cy,cx+85,cy),fill=(86,173,255,75),width=1)
+        d.line((cx,cy-80,cx,cy+80),fill=(86,173,255,75),width=1)
+        angle=t*1.6
+        end=(cx+78*math.cos(angle),cy+78*math.sin(angle))
+        d.line((cx,cy,end[0],end[1]),fill=(97,255,201,230),width=3)
+        im=glow(im,(end[0]-12,end[1]-12,end[0]+12,end[1]+12),(97,255,201),blur=12,alpha=180)
+        d=ImageDraw.Draw(im,"RGBA")
+        for i,(title,desc,col) in enumerate(items):
+            x=28+i*266
+            round_panel(d,(x,73,x+245,192),outline=(*col,190),fill=(9,14,40,240),radius=12,width=2)
+            panel_text(d,x+15,88,title,13,(*col,255),True)
+            panel_text(d,x+15,116,desc,10,(222,232,250),False)
+            # Signal bar oscillates, not a fabricated completion percentage.
+            width=170+int(35*(.5+.5*math.sin(t*2+i)))
+            d.rounded_rectangle((x+15,159,x+215,167),radius=4,fill=(28,33,71,255))
+            d.rounded_rectangle((x+15,159,x+15+width,167),radius=4,fill=(*col,225))
+            for k in range(3):
+                px=x+202+k*9
+                d.ellipse((px,177,px+4,181),fill=(*col,150+int(90*(.5+.5*math.sin(t*2+k)))))
+        frames.append(im)
+    save_gif(frames,OUT/"current-focus.gif",duration=175)
+
+about_mission_scene()
+focus_radar_scene()
+
+print("Generated project-specific NebulaVerse scenes:")
+for p in sorted(PROJECT_OUT.glob("*.gif")):
+    im=Image.open(p)
+    print(p.name, im.size, im.n_frames, os.path.getsize(p))
